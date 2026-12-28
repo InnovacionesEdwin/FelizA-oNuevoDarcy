@@ -20,7 +20,9 @@ const CONFIG = {
   clave: 'FelizAñoNuevo',
   // Fechas de la línea de tiempo en formato [año, mes, día]
   inicio: [2018, 12, 21],
-  fin:    [2026, 12, 31]
+  fin:    [2026, 12, 31],
+  // WhatsApp que recibe las respuestas (51 = código de Perú)
+  whatsapp: '51975360008'
 };
 
 /* Imagen de reemplazo si una foto todavía no se ha subido */
@@ -183,6 +185,21 @@ header h1,header p{position:relative;padding:0 16px}
 .btn-fuegos{position:relative;font:800 1rem var(--texto);border:0;border-radius:30px;padding:13px 24px;cursor:pointer;background:var(--terracota);color:#fff}
 .fin-anio .paisaje{position:relative;margin-top:30px}
 
+/* ---------- Mensaje y pregunta ---------- */
+.tarjeta{max-width:620px;margin:0 auto;background:#fffdf4;border:3px dashed var(--musgo);border-radius:28px;padding:26px clamp(16px,5vw,38px);text-align:center}
+.tarjeta h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:14px}
+.tarjeta textarea{width:100%;font:inherit;color:var(--tinta);background:#fff;border:2px solid var(--arena);border-radius:16px;padding:12px;resize:vertical;margin-bottom:14px}
+.modos{display:flex;justify-content:center;gap:10px;margin:8px 0 18px}
+.btn{font:800 1rem var(--texto);border:2px solid var(--musgo);border-radius:30px;padding:11px 20px;cursor:pointer;background:transparent;color:var(--verde-osc);margin:4px}
+.btn.lleno,.btn[aria-pressed="true"]{background:var(--verde-osc);border-color:var(--verde-osc);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tarjeta audio{width:100%;margin:12px 0}
+.nota{font-size:.9rem;color:var(--cacao);min-height:1.6em;margin-top:10px}
+.tarjeta fieldset{border:0;margin-bottom:14px}
+.opcion{display:flex;gap:12px;align-items:center;text-align:left;background:var(--crema);border:2px solid var(--arena);border-radius:18px;padding:13px 16px;margin-bottom:10px;cursor:pointer;font-weight:600}
+.opcion input{accent-color:var(--musgo);width:20px;height:20px;flex:none}
+.opcion:has(input:checked){border-color:var(--musgo);background:var(--panza)}
+
 /* ---------- Lightbox ---------- */
 #visor{position:fixed;inset:0;z-index:60;background:rgba(17,20,7,.94);display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:60px 12px 20px;gap:12px}
@@ -340,7 +357,7 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
       <p>Cada viaje contigo se convirtió en una aventura que siempre llevaré en mi corazón. Chimbote y Trujillo no fueron solamente destinos, fueron lugares donde construimos recuerdos, compartimos sonrisas y descubrimos lo bonito que era recorrer el mundo juntos. Porque al final, lo más especial de cada viaje nunca fue el lugar, sino tenerte a mi lado.</p>
       <p>Nuestra primera Navidad fue diferente, no pudimos abrazarnos ni compartir físicamente esa noche, pero encontramos la manera de estar juntos a través de una pantalla. Aunque la distancia nos separaba, mi corazón estaba contigo. Ese día entendí que no hacen falta abrazos para sentir a alguien cerca cuando el amor es verdadero.</p>
       <p>Gracias por estar conmigo en mis mejores y peores momentos, por creer en mí incluso cuando yo mismo dudaba, por escucharme, motivarme y no soltarme cuando las cosas se complicaban. Tu apoyo fue mucho más que palabras: fue una forma de demostrarme que no estaba solo. Siempre voy a valorar cada esfuerzo, cada consejo y cada vez que estuviste para mí.</p>
-      <p>Gracias por ser mi hogar, mi risa y mi aventura favorita. A pesar que este año nuevo no nos encuentre juntos espero que pronto solucionemos las cosas para poder volver a tenerte en mis brazos y pasar todos los fines de años a tu lado como Familia 🦖💚.</p>
+      <p>Gracias por ser mi hogar, mi risa y mi aventura favorita. A pesar de que este año nuevo no nos encuentre juntos espero que pronto solucionemos las cosas para poder volver a tenerte en mis brazos y pasar todos los fines de años a tu lado como Familia 🦖💚.</p>
       <p class="firma">Te amo, hoy y en todas las eras 🦖</p>
       <!-- ✏️ FIN DE LA DEDICATORIA -->
     </article>
@@ -367,7 +384,7 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
     <ol class="camino" id="camino" aria-label="Nuestros años juntos"></ol>
 
     <!-- ✏️ EDITAR FRASE CONMEMORATIVA AQUÍ -->
-    <p class="frase revelar">«Han pasado mas de 8 años desde que nos conocimos, y entre tantas vueltas que dio la vida, te sigo eligiendo a ti, porque mi lugar favorito siempre será donde estés tú Especial. ❤️»</p>
+    <p class="frase revelar">«Han pasado más de 8 años desde que nos conocimos, y entre tantas vueltas que dio la vida, te sigo eligiendo a ti, porque mi lugar favorito siempre será donde estés tú Especial. ❤️»</p>
   </section>
 
   <!-- ================= 5. GALERÍA ================= -->
@@ -415,9 +432,50 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
       <figure class="polaroid revelar">
         <svg class="sticker" viewBox="0 0 220 240" aria-hidden="true"><use href="#dino"/></svg>
         <button type="button" aria-label="Ampliar recuerdo 8"><img src="./images/foto8.jpg" alt="Recuerdo 8" data-n="8" loading="lazy" onerror="sinFoto(this)"></button>
-        <figcaption>Un año mas juntos ✨</figcaption>
+        <figcaption>Un año más juntos ✨</figcaption>
       </figure>
     </div>
+  </section>
+
+  <!-- ================= MENSAJE O AUDIO ================= -->
+  <section aria-labelledby="t-mensaje">
+    <div class="tarjeta revelar">
+      <h2 id="t-mensaje">Si hoy fuese el último día de tu vida, ¿qué quisieras decirle a esa persona especial? 💌</h2>
+      <div class="modos">
+        <button type="button" class="btn" id="modo-texto" aria-pressed="true">✍️ Mensaje</button>
+        <button type="button" class="btn" id="modo-audio" aria-pressed="false">🎙️ Audio</button>
+      </div>
+
+      <div id="panel-texto">
+        <textarea id="mensaje" rows="5" autocomplete="off" aria-label="Tu mensaje" placeholder="Escribe desde el corazón…"></textarea>
+        <button type="button" class="btn lleno" id="enviar-mensaje">Enviar por WhatsApp 🦕</button>
+      </div>
+
+      <div id="panel-audio" hidden>
+        <button type="button" class="btn lleno" id="grabar">🎙️ Empezar a grabar</button>
+        <audio id="escucha" controls hidden></audio>
+        <div id="acciones-audio" hidden>
+          <button type="button" class="btn lleno" id="compartir">Enviar audio 💚</button>
+        </div>
+        <button type="button" class="btn" id="abrir-chat">Abrir el chat de WhatsApp</button>
+      </div>
+      <p class="nota" id="nota-mensaje" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ================= PREGUNTA ================= -->
+  <section aria-labelledby="t-pregunta">
+    <form class="tarjeta revelar" id="form-pregunta" autocomplete="off">
+      <h2 id="t-pregunta">¿Qué esperas para que la relación funcione? 🌿</h2>
+      <!-- ✏️ Edita las 3 opciones: cambia el value y el texto -->
+      <fieldset aria-labelledby="t-pregunta">
+        <label class="opcion"><input type="radio" name="espero" value="Hablar con sinceridad y escucharnos más" required> 🗣️ Hablar con sinceridad y escucharnos más</label>
+        <label class="opcion"><input type="radio" name="espero" value="Pasar más tiempo juntos y cuidar los detalles"> ⏳ Pasar más tiempo juntos y cuidar los detalles</label>
+        <label class="opcion"><input type="radio" name="espero" value="Sanar con calma y recuperar la confianza"> 🥚 Sanar con calma y recuperar la confianza</label>
+      </fieldset>
+      <button type="submit" class="btn lleno">Enviar mi respuesta 🐾</button>
+      <p class="nota" id="nota-pregunta" aria-live="polite">Se abrirá WhatsApp: solo toca "enviar".</p>
+    </form>
   </section>
 
   <!-- ================= FIN DE AÑO 2026 ================= -->
@@ -703,6 +761,104 @@ function dibujar() {
   if (chispas.length) requestAnimationFrame(dibujar); else animando = false;
 }
 $('fuegos').addEventListener('click', () => lanzar(5));
+
+/* ---------- Envío por WhatsApp ---------- */
+const abrirWhatsApp = texto =>
+  window.open(`https://wa.me/${CONFIG.whatsapp}${texto ? '?text=' + encodeURIComponent(texto) : ''}`, '_blank', 'noopener');
+const nota = t => $('nota-mensaje').textContent = t;
+
+function elegirModo(esAudio) {
+  $('panel-texto').hidden = esAudio;
+  $('panel-audio').hidden = !esAudio;
+  $('modo-texto').setAttribute('aria-pressed', !esAudio);
+  $('modo-audio').setAttribute('aria-pressed', esAudio);
+  nota('');
+}
+$('modo-texto').onclick = () => elegirModo(false);
+$('modo-audio').onclick = () => elegirModo(true);
+
+$('enviar-mensaje').onclick = () => {
+  const texto = $('mensaje').value.trim();
+  if (!texto) return nota('Primero escribe tu mensaje 💚');
+  abrirWhatsApp(`💌 Mi mensaje para ti:\n\n${texto}`);
+  $('mensaje').value = '';            // queda limpio para otro mensaje
+  nota('Se abrió WhatsApp: toca "enviar" para que llegue.');
+};
+
+$('form-pregunta').addEventListener('submit', e => {
+  e.preventDefault();
+  const elegida = new FormData(e.target).get('espero');
+  abrirWhatsApp(`🦕 Para que la relación funcione, yo espero: ${elegida}`);
+  e.target.reset();                   // desmarca la opción elegida
+  $('nota-pregunta').textContent = 'Toca "enviar" en WhatsApp para que llegue tu respuesta 💚';
+});
+
+/* ---------- Grabación de audio ---------- */
+let grabadora, archivo, limite, pidiendo = false;
+
+function limpiarAudio() {
+  archivo = null;
+  $('escucha').pause();
+  $('escucha').removeAttribute('src');
+  $('escucha').load();
+  $('escucha').hidden = $('acciones-audio').hidden = true;
+  $('grabar').textContent = '🎙️ Empezar a grabar';
+}
+
+$('grabar').onclick = async () => {
+  if (grabadora?.state === 'recording') return grabadora.stop();
+  if (pidiendo) return;
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+    return nota('Este navegador no permite grabar aquí. Abre el chat y usa el micrófono de WhatsApp.');
+  pidiendo = true;
+  try {
+    const flujo = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audio.pause();                       // detiene la música de fondo
+    const tipo = ['audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
+    const trozos = [];
+    grabadora = new MediaRecorder(flujo, tipo ? { mimeType: tipo } : {});
+    grabadora.ondataavailable = e => trozos.push(e.data);
+    grabadora.onstop = () => {
+      clearTimeout(limite);
+      flujo.getTracks().forEach(t => t.stop());
+      const mime = grabadora.mimeType.split(';')[0];
+      const ext = mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
+      archivo = new File(trozos, `mensaje-para-ti.${ext}`, { type: mime });
+      $('escucha').src = URL.createObjectURL(archivo);
+      $('escucha').hidden = $('acciones-audio').hidden = false;
+      $('grabar').textContent = '🔁 Grabar otra vez';
+      nota('Escúchalo y, cuando estés listo, envíalo.');
+    };
+    grabadora.start();
+    limite = setTimeout(() => grabadora.state === 'recording' && grabadora.stop(), 120000);
+    $('escucha').hidden = $('acciones-audio').hidden = true;
+    $('grabar').textContent = '⏹️ Detener';
+    nota('Grabando… (máximo 2 minutos)');
+  } catch {
+    nota('No se pudo usar el micrófono. Permite el acceso o usa el micrófono de WhatsApp.');
+  } finally {
+    pidiendo = false;
+  }
+};
+
+$('compartir').onclick = async () => {
+  if (navigator.canShare?.({ files: [archivo] })) {
+    nota('Elige WhatsApp y el chat de tu persona especial.');
+    try {
+      await navigator.share({ files: [archivo] });
+      limpiarAudio();
+      nota('¡Audio compartido! 💚');
+    } catch { /* si cancela, el audio se conserva */ }
+    return;
+  }
+  const enlace = document.createElement('a');
+  enlace.href = $('escucha').src;
+  enlace.download = archivo.name;
+  enlace.click();
+  limpiarAudio();
+  nota('Audio descargado. Abre el chat y adjúntalo con el clip 📎');
+};
+$('abrir-chat').onclick = () => abrirWhatsApp('');
 
 /* ---------- Arranque ---------- */
 intervalo = setInterval(actualizarReloj, 250);
