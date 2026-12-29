@@ -185,7 +185,7 @@ header h1,header p{position:relative;padding:0 16px}
 .btn-fuegos{position:relative;font:800 1rem var(--texto);border:0;border-radius:30px;padding:13px 24px;cursor:pointer;background:var(--terracota);color:#fff}
 .fin-anio .paisaje{position:relative;margin-top:30px}
 
-/* ---------- Mensaje y pregunta ---------- */
+/* ---------- Mensaje ---------- */
 .tarjeta{max-width:620px;margin:0 auto;background:#fffdf4;border:3px dashed var(--musgo);border-radius:28px;padding:26px clamp(16px,5vw,38px);text-align:center}
 .tarjeta h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:14px}
 .tarjeta textarea{width:100%;font:inherit;color:var(--tinta);background:#fff;border:2px solid var(--arena);border-radius:16px;padding:12px;resize:vertical;margin-bottom:14px}
@@ -195,10 +195,17 @@ header h1,header p{position:relative;padding:0 16px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .tarjeta audio{width:100%;margin:12px 0}
 .nota{font-size:.9rem;color:var(--cacao);min-height:1.6em;margin-top:10px}
-.tarjeta fieldset{border:0;margin-bottom:14px}
-.opcion{display:flex;gap:12px;align-items:center;text-align:left;background:var(--crema);border:2px solid var(--arena);border-radius:18px;padding:13px 16px;margin-bottom:10px;cursor:pointer;font-weight:600}
-.opcion input{accent-color:var(--musgo);width:20px;height:20px;flex:none}
-.opcion:has(input:checked){border-color:var(--musgo);background:var(--panza)}
+
+/* ---------- Lo que nos espera ---------- */
+.futuro{max-width:none;background:linear-gradient(#fbe3d3,#f9ecd2 50%,var(--crema))}
+.futuro-caja{max-width:920px;margin:0 auto}
+.futuro h2{font-size:clamp(2rem,6vw,3rem);color:var(--terracota)}
+.promesas{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:34px 20px;margin:44px 0 36px}
+.promesa{background:#fffdf4;border:2px solid #f3c4ae;border-radius:26px;padding:36px 20px 22px;text-align:center;position:relative;box-shadow:0 10px 22px rgba(185,98,74,.15)}
+.promesa span{position:absolute;top:-27px;left:50%;translate:-50% 0;width:56px;height:64px;display:grid;place-content:center;font-size:1.6rem;
+  background:var(--panza);border-radius:50% 50% 46% 46%/60% 60% 40% 40%;border:3px solid #fff}
+.promesa h3{font-family:var(--script);font-size:1.6rem;line-height:1.2;color:var(--verde-osc);margin-bottom:8px}
+.futuro .frase{color:var(--cacao)}
 
 /* ---------- Lightbox ---------- */
 #visor{position:fixed;inset:0;z-index:60;background:rgba(17,20,7,.94);display:flex;flex-direction:column;
@@ -463,19 +470,24 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
     </div>
   </section>
 
-  <!-- ================= PREGUNTA ================= -->
-  <section aria-labelledby="t-pregunta">
-    <form class="tarjeta revelar" id="form-pregunta" autocomplete="off">
-      <h2 id="t-pregunta">¿Qué esperas para que la relación funcione? 🌿</h2>
-      <!-- ✏️ Edita las 3 opciones: cambia el value y el texto -->
-      <fieldset aria-labelledby="t-pregunta">
-        <label class="opcion"><input type="radio" name="espero" value="Hablar con sinceridad y escucharnos más" required> 🗣️ Hablar con sinceridad y escucharnos más</label>
-        <label class="opcion"><input type="radio" name="espero" value="Pasar más tiempo juntos y cuidar los detalles"> ⏳ Pasar más tiempo juntos y cuidar los detalles</label>
-        <label class="opcion"><input type="radio" name="espero" value="Sanar con calma y recuperar la confianza"> 🥚 Sanar con calma y recuperar la confianza</label>
-      </fieldset>
-      <button type="submit" class="btn lleno">Enviar mi respuesta 🐾</button>
-      <p class="nota" id="nota-pregunta" aria-live="polite">Se abrirá WhatsApp: solo toca "enviar".</p>
-    </form>
+  <!-- ================= LO QUE NOS ESPERA ================= -->
+  <section class="futuro" aria-labelledby="t-pregunta">
+    <div class="futuro-caja">
+      <h2 id="t-pregunta" class="revelar">Lo que nos espera: la vida, sus desafíos y retos 💞</h2>
+      <p class="subtitulo revelar">No te prometo un camino sin piedras. Te prometo que no quiero soltar tu mano cuando aparezcan.</p>
+
+      <!-- ✏️ EDITAR PROMESAS AQUÍ -->
+      <ul class="promesas">
+        <li class="promesa revelar"><span aria-hidden="true">🌋</span><h3>Cuando la vida sea dura</h3><p>La vida no siempre es fácil, pero quiero afrontarla contigo. Si erupciona un volcán, corremos juntos, de la mano. Como en la película Impacto Profundo cuando corren con el bebito.</p></li>
+        <li class="promesa revelar"><span aria-hidden="true">🌧️</span><h3>En los días grises</h3><p>Sabes que me tienes a mí para cuando los días se vuelvan horribles porque en los buenos y malos siempre hay gente. Siempre tendrás mi hombro para desahogarte.</p></li>
+        <li class="promesa revelar"><span aria-hidden="true">🗣️</span><h3>Cuando no estemos de acuerdo</h3><p>Quiero escucharte antes de responder, pedir perdón cuando falle y buscar contigo la salida. Sabes que he cambiado mi niña especial y te lo seguiré demostrando que las cosas ya no son como antes.</p></li>
+        <li class="promesa revelar"><span aria-hidden="true">🌉</span><h3>Si nos separa la distancia</h3><p>Tenemos celular para hacernos videollamada y así poder seguir enamorándonos como la primera Navidad mi amor &lt;3.</p></li>
+        <li class="promesa revelar"><span aria-hidden="true">🏡</span><h3>Nuestros proyectos</h3><p>Quiero construir contigo un nido: con risas, con planes, con paciencia y con muchísimo amor. Algo con lo que de viejitos no tengamos que trabajar y nos dediquemos a nosotros.</p></li>
+        <li class="promesa revelar"><span aria-hidden="true">🌅</span><h3>Con el paso del tiempo</h3><p>Quiero envejecer a tu lado y que, con arruguitas y todo, me sigas pareciendo lo más bonito del mundo. Porque te he visto en estos años de todas las maneras y para mí eres la mujer perfecta Dar &lt;3</p></li>
+      </ul>
+
+      <p class="frase revelar">«La vida es dura, sí… pero contigo hasta lo difícil tiene un rinconcito bonito. Si nos esforzamos créeme que haremos algo grande, en un futuro podremos decirle a nuestros hijos que fue difícil pero al menos nos mantuvimos leales y nos esforzamos por darles lo mejor, Te amo Dar 21/12/2018 - 01/01/2027.» 🦕💘🦖</p>
+    </div>
   </section>
 
   <!-- ================= FIN DE AÑO 2026 ================= -->
@@ -784,14 +796,6 @@ $('enviar-mensaje').onclick = () => {
   $('mensaje').value = '';            // queda limpio para otro mensaje
   nota('Se abrió WhatsApp: toca "enviar" para que llegue.');
 };
-
-$('form-pregunta').addEventListener('submit', e => {
-  e.preventDefault();
-  const elegida = new FormData(e.target).get('espero');
-  abrirWhatsApp(`🦕 Para que la relación funcione, yo espero: ${elegida}`);
-  e.target.reset();                   // desmarca la opción elegida
-  $('nota-pregunta').textContent = 'Toca "enviar" en WhatsApp para que llegue tu respuesta 💚';
-});
 
 /* ---------- Grabación de audio ---------- */
 let grabadora, archivo, limite, pidiendo = false;
