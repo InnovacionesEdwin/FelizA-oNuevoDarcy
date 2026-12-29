@@ -207,6 +207,89 @@ header h1,header p{position:relative;padding:0 16px}
 .promesa h3{font-family:var(--script);font-size:1.6rem;line-height:1.2;color:var(--verde-osc);margin-bottom:8px}
 .futuro .frase{color:var(--cacao)}
 
+/* ---------- Dinosaurios vivos ---------- */
+.ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 4s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.cola{transform-origin:135px 195px;animation:colita 2.2s ease-in-out infinite}
+@keyframes colita{50%{transform:rotate(-7deg)}}
+.vivo{cursor:pointer;pointer-events:auto!important;-webkit-tap-highlight-color:transparent}
+.salta{animation:saltar .7s ease!important}
+@keyframes saltar{30%{translate:0 -24px}55%{translate:0 0}75%{translate:0 -10px}}
+.flota{position:fixed;z-index:57;pointer-events:none;font-size:1.5rem;animation:flotar 1.5s ease-out forwards}
+@keyframes flotar{to{translate:var(--dx) -130px;opacity:0;scale:1.5}}
+.globo{position:fixed;z-index:57;pointer-events:none;width:min(230px,70vw);translate:-50% -100%;background:#fff;color:var(--cacao);
+  border:2px solid var(--terracota);border-radius:18px;padding:9px 13px;text-align:center;font-weight:800;font-size:.95rem;box-shadow:0 8px 18px rgba(45,40,26,.2)}
+.rosa{--piel:#efa3b5;--sombra:#d9849b;--barriga:#fde0e6}
+.paseo{position:absolute;bottom:4px;left:-170px;display:flex;animation:pasear 22s linear infinite;z-index:1}
+.paseo svg{width:clamp(48px,8vw,76px);transform:scaleX(-1);animation:pasito .6s ease-in-out infinite alternate}
+.paseo svg+svg{animation-delay:.3s}
+@keyframes pasear{to{left:105%}}
+@keyframes pasito{from{rotate:-4deg}to{rotate:4deg;translate:0 -5px}}
+
+/* ---------- Juego del abrazo ---------- */
+.abrazo{text-align:center}
+.pradera{position:relative;height:clamp(170px,36vw,270px);max-width:680px;margin:0 auto;border-bottom:12px solid var(--musgo);border-radius:14px;
+  background:linear-gradient(#fde6d8,#f8f5e4)}
+.pareja{position:absolute;bottom:-4px;width:clamp(105px,25vw,180px);transition:left .25s,right .25s}
+.pareja svg{display:block;width:100%}
+#dino-el{left:0} #dino-el svg{transform:scaleX(-1)}
+#dino-ella{right:0}
+.mono{position:absolute;left:38%;top:-4%;font-size:clamp(1.3rem,4vw,2rem)}
+#gran-corazon{position:absolute;left:50%;top:4%;width:64px;translate:-50% 0;fill:var(--terracota);scale:0;transition:scale .5s cubic-bezier(.3,1.8,.5,1)}
+.juntos #gran-corazon{scale:1;animation:latido 1.2s infinite}
+#acercar{width:min(360px,90%);margin-top:24px;accent-color:var(--terracota)}
+#frase-abrazo{min-height:3.4em;font-family:var(--script);font-size:1.7rem;color:var(--terracota);margin-top:6px}
+
+/* ---------- Dino mensajero ---------- */
+.mensajero-caja{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:34px;align-items:center;perspective:900px}
+.bebe{width:100%;overflow:visible;animation:flotar3d 5s ease-in-out infinite}
+@keyframes flotar3d{0%,100%{transform:rotateY(-16deg) translateY(0)}50%{transform:rotateY(16deg) translateY(-14px)}}
+.burbuja{position:relative;background:#fff;border:3px solid #94d065;border-radius:30px;padding:24px;font-size:1.2rem;font-weight:600;box-shadow:0 14px 30px rgba(93,156,63,.25)}
+.burbuja::before{content:"";position:absolute;left:-14px;top:50%;width:22px;height:22px;background:#fff;border:solid #94d065;border-width:0 0 3px 3px;rotate:45deg;translate:0 -50%}
+.mensajero-caja.visible .burbuja span{animation:palabra .5s backwards;animation-delay:calc(var(--i) * .11s)}
+@keyframes palabra{from{opacity:0;filter:blur(4px)}}
+.cabeza{transform-box:fill-box;transform-origin:50% 90%;animation:ladear 3.6s ease-in-out infinite}
+@keyframes ladear{50%{transform:rotate(5deg)}}
+.saluda{transform-origin:78px 178px;animation:saluda 1s ease-in-out infinite alternate}
+@keyframes saluda{to{transform:rotate(24deg)}}
+.rabo{transform-box:fill-box;transform-origin:100% 80%;animation:menear 1.8s ease-in-out infinite}
+.bebe .rabo{transform-origin:0 80%}
+@keyframes menear{50%{transform:rotate(9deg)}}
+.latir{transform-box:fill-box;transform-origin:center;animation:latir 1.3s infinite}
+@keyframes latir{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+
+/* ---------- Valle 3D ---------- */
+.valle{perspective:800px;height:clamp(300px,55vw,480px);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(45,40,26,.3);
+  background:#f6c9a4;touch-action:pan-y}
+.escena{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:vaiven 9s ease-in-out infinite;transition:transform .2s}
+@keyframes vaiven{0%,100%{transform:rotateY(-6deg) rotateX(2deg)}50%{transform:rotateY(6deg) rotateX(-1deg)}}
+.escena.manual{animation:none}
+.capa,.habitante{position:absolute}
+.capa{pointer-events:none}
+.cielo3d{inset:-20%;background:linear-gradient(#f3b7a2,#fbe3b5 55%,#dfe39a);transform:translateZ(-90px)}
+.montes{left:-10%;right:-10%;bottom:0;transform:translateZ(-45px)}
+.montes .paisaje{height:clamp(200px,38vw,340px)}
+.c3{left:50%;top:9%;transform:translateZ(30px);transform-style:preserve-3d}
+.corazon3d{position:relative;width:70px;height:64px;margin-left:-35px;transform-style:preserve-3d;animation:girar 6s linear infinite}
+.corazon3d svg{position:absolute;inset:0;fill:#b9455c;transform:translateZ(calc(var(--z) * 1.6px))}
+.corazon3d svg:last-child,.corazon3d svg:first-child{fill:#f07f94}
+@keyframes girar{to{transform:rotateY(360deg)}}
+.volador{top:16%;left:-20%;width:clamp(70px,13vw,120px);fill:var(--verde-osc);transform:translateZ(50px);animation:cruzar 13s linear infinite}
+@keyframes cruzar{to{left:115%}}
+.habitante{cursor:pointer;bottom:6%}
+.habitante svg{display:block;width:100%;overflow:visible}
+.h-cuello{left:3%;width:27%;max-width:220px;transform:translateZ(5px)}
+.h-huevo{left:41%;width:17%;max-width:130px;bottom:3%;transform:translateZ(75px)}
+.h-trice{right:7%;width:34%;max-width:280px;transform:translateZ(45px)}
+.asoma{animation:asomar 3.5s ease-in-out infinite}
+@keyframes asomar{0%,100%{translate:0 26px}40%,75%{translate:0 -4px}}
+.tapa{transform-box:fill-box;transform-origin:0 100%;animation:destapar 3.5s ease-in-out infinite}
+@keyframes destapar{0%,100%{transform:none}40%,75%{transform:translateY(-22px) rotate(-14deg)}}
+
+/* ---------- Inclinación 3D de tarjetas ---------- */
+.inclinable{transform-style:preserve-3d;will-change:transform}
+.inclinable.visible{transition:transform .18s ease-out,rotate .3s,scale .3s,opacity .8s}
+
 /* ---------- Lightbox ---------- */
 #visor{position:fixed;inset:0;z-index:60;background:rgba(17,20,7,.94);display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:60px 12px 20px;gap:12px}
@@ -229,6 +312,10 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
   .cifras{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
+  .mensajero-caja{grid-template-columns:1fr;justify-items:center}
+  .bebe{max-width:250px}
+  .burbuja{font-size:1.08rem}
+  .burbuja::before{left:50%;top:-14px;translate:-50% 0;border-width:3px 0 0 3px}
   .galeria{grid-template-columns:1fr;max-width:340px}
   .camino::before{left:14px}
   .camino li,.camino li:nth-child(even){width:auto;margin-left:42px;text-align:left}
@@ -238,7 +325,7 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .revelar{opacity:1;transform:none}
-  .ptero{display:none}
+  .ptero,.paseo,.volador{display:none}
 }
 </style>
 </head>
@@ -249,17 +336,17 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
   <defs>
     <!-- Dinosaurio inspirado en el peluche verde -->
     <symbol id="dino" viewBox="0 0 220 240">
-      <path d="M135 165C170 170 178 205 212 212C222 218 214 228 195 228C160 232 125 225 115 205Z" fill="#879d41"/>
-      <ellipse cx="140" cy="218" rx="30" ry="17" fill="#879d41"/>
-      <path d="M62 100C55 130 45 150 50 185C55 222 85 232 115 230C155 228 170 200 160 165C152 135 140 120 142 85Z" fill="#9db94a"/>
-      <path d="M68 118C58 145 52 160 56 185C62 215 85 222 100 218C122 210 122 180 108 150C98 128 88 115 68 118Z" fill="#dfe39a"/>
-      <path d="M38 62C38 28 68 8 102 10C140 12 160 45 150 85C140 118 115 125 85 122C50 120 14 112 16 88C18 72 32 76 38 62Z" fill="#9db94a"/>
+      <path class="cola" d="M135 165C170 170 178 205 212 212C222 218 214 228 195 228C160 232 125 225 115 205Z" style="fill:var(--sombra,#879d41)"/>
+      <ellipse cx="140" cy="218" rx="30" ry="17" style="fill:var(--sombra,#879d41)"/>
+      <path d="M62 100C55 130 45 150 50 185C55 222 85 232 115 230C155 228 170 200 160 165C152 135 140 120 142 85Z" style="fill:var(--piel,#9db94a)"/>
+      <path d="M68 118C58 145 52 160 56 185C62 215 85 222 100 218C122 210 122 180 108 150C98 128 88 115 68 118Z" style="fill:var(--barriga,#dfe39a)"/>
+      <path d="M38 62C38 28 68 8 102 10C140 12 160 45 150 85C140 118 115 125 85 122C50 120 14 112 16 88C18 72 32 76 38 62Z" style="fill:var(--piel,#9db94a)"/>
       <path d="M22 98Q45 112 75 108" fill="none" stroke="#5d664d" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="82" cy="58" rx="8" ry="10" fill="#111407"/><circle cx="79" cy="54" r="3" fill="#fff"/>
+      <g class="ojo"><ellipse cx="82" cy="58" rx="8" ry="10" fill="#111407"/><circle cx="79" cy="54" r="3" fill="#fff"/></g>
       <circle cx="32" cy="84" r="2.5" fill="#5d664d"/>
       <ellipse cx="90" cy="84" rx="13" ry="8" fill="#e59a82" opacity=".7"/>
-      <path d="M72 140C50 138 32 152 36 164C40 176 62 168 80 160Z" fill="#9db94a" stroke="#879d41" stroke-width="2"/>
-      <ellipse cx="72" cy="221" rx="32" ry="17" fill="#9db94a" stroke="#879d41" stroke-width="2"/>
+      <path d="M72 140C50 138 32 152 36 164C40 176 62 168 80 160Z" style="fill:var(--piel,#9db94a)" stroke="#879d41" stroke-width="2"/>
+      <ellipse cx="72" cy="221" rx="32" ry="17" style="fill:var(--piel,#9db94a)" stroke="#879d41" stroke-width="2"/>
       <path d="M50 224v8M62 229v8M76 229v8" stroke="#dfe39a" stroke-width="5" stroke-linecap="round"/>
     </symbol>
     <!-- Huella de tres dedos -->
@@ -346,6 +433,10 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
     <h1>Amor Jurásico</h1>
     <p>La cápsula se abrió. Todo esto es para ti.</p>
     <svg class="paisaje" aria-hidden="true"><use href="#paisaje" width="100%" height="100%"/></svg>
+    <div class="paseo">
+      <svg class="rosa" viewBox="0 0 220 240" aria-hidden="true"><use href="#dino"/></svg>
+      <svg viewBox="0 0 220 240" aria-hidden="true"><use href="#dino"/></svg>
+    </div>
   </header>
 
   <!-- ================= 2. DEDICATORIA ================= -->
@@ -375,6 +466,47 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
     <svg><use href="#huella"/></svg><svg><use href="#huella"/></svg><svg><use href="#huella"/></svg><svg><use href="#huella"/></svg>
   </div>
 
+  <!-- ================= MENSAJE DEL DINO BEBÉ ================= -->
+  <section class="mensajero" aria-label="Mensaje del dinosaurio">
+    <div class="mensajero-caja revelar">
+      <svg class="bebe mimoso" viewBox="0 0 240 270" role="button" tabindex="0" aria-label="Dinosaurio bebé verde con un corazón. Tócalo para escuchar otra vez">
+  <ellipse cx="120" cy="256" rx="84" ry="10" fill="#2d281a" opacity=".12"/>
+  <path class="rabo" d="M158 196C190 208 214 196 228 168C236 208 206 244 160 236Z" fill="#6fae4a"/>
+  <g fill="#f2a65a"><path d="M180 62l26-6-12 24Z"/><path d="M194 96l28 4-22 18Z"/><path d="M190 136l24 14-28 10Z"/></g>
+  <ellipse cx="120" cy="200" rx="60" ry="52" fill="#86c55a"/>
+  <ellipse cx="120" cy="208" rx="40" ry="39" fill="#e8f4b4"/>
+  <ellipse cx="86" cy="245" rx="28" ry="15" fill="#6fae4a"/><ellipse cx="154" cy="245" rx="28" ry="15" fill="#6fae4a"/>
+  <g class="cabeza">
+    <ellipse cx="120" cy="100" rx="86" ry="78" fill="#94d065"/>
+    <path d="M118 24C112 4 92 4 86 10C92 24 106 30 118 24ZM122 24C128 0 150 0 156 8C148 24 134 30 122 24Z" fill="#5d9c3f"/>
+    <g class="ojo"><circle cx="84" cy="100" r="18" fill="#111407"/><circle cx="78.6" cy="93.7" r="6.4799999999999995" fill="#fff"/><circle cx="90.3" cy="106.3" r="3.06" fill="#fff"/></g><g class="ojo"><circle cx="156" cy="100" r="18" fill="#111407"/><circle cx="150.6" cy="93.7" r="6.4799999999999995" fill="#fff"/><circle cx="162.3" cy="106.3" r="3.06" fill="#fff"/></g>
+    <ellipse cx="60" cy="130" rx="17" ry="10" fill="#f58f8f" opacity=".65"/><ellipse cx="180" cy="130" rx="17" ry="10" fill="#f58f8f" opacity=".65"/>
+    <path d="M100 130Q120 156 140 130Z" fill="#8b3f3a" stroke="#4d6b33" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="110" cy="116" r="2.5" fill="#4d6b33"/><circle cx="130" cy="116" r="2.5" fill="#4d6b33"/>
+  </g>
+  <path class="saluda" d="M70 188C44 184 28 164 34 150C44 140 56 162 82 172Z" fill="#94d065" stroke="#6fae4a" stroke-width="3"/>
+  <use class="latir" href="#corazon-s" x="96" y="182" width="56" height="50" fill="#e8637a"/>
+  <path d="M170 190C160 214 148 218 138 210C140 196 154 190 166 180Z" fill="#94d065" stroke="#6fae4a" stroke-width="3"/>
+</svg>
+      <p class="burbuja"><span style="--i:0">Mami</span> <span style="--i:1">Dalcy,</span> <span style="--i:2">Aliesgate</span> <span style="--i:3">lecuelda</span> <span style="--i:4">que</span> <span style="--i:5">papi</span> <span style="--i:6">daría</span> <span style="--i:7">la</span> <span style="--i:8">vida</span> <span style="--i:9">por</span> <span style="--i:10">nosotros,</span> <span style="--i:11">siempre</span> <span style="--i:12">prefirió</span> <span style="--i:13">tu</span> <span style="--i:14">felicidad</span> <span style="--i:15">antes</span> <span style="--i:16">que</span> <span style="--i:17">nada,</span> <span style="--i:18">es</span> <span style="--i:19">un</span> <span style="--i:20">hombre</span> <span style="--i:21">en</span> <span style="--i:22">constante</span> <span style="--i:23">cambio</span> <span style="--i:24">porque</span> <span style="--i:25">no</span> <span style="--i:26">te</span> <span style="--i:27">quiere</span> <span style="--i:28">perder</span> <span style="--i:29">y</span> <span style="--i:30">quiere</span> <span style="--i:31">tener</span> <span style="--i:32">un</span> <span style="--i:33">futuro</span> <span style="--i:34">a</span> <span style="--i:35">tu</span> <span style="--i:36">lado,</span> <span style="--i:37">papi</span> <span style="--i:38">no</span> <span style="--i:39">dudaría</span> <span style="--i:40">en</span> <span style="--i:41">dar</span> <span style="--i:42">su</span> <span style="--i:43">vida</span> <span style="--i:44">por</span> <span style="--i:45">ti</span> <span style="--i:46">mami</span> <span style="--i:47">y</span> <span style="--i:48">sea</span> <span style="--i:49">la</span> <span style="--i:50">hora</span> <span style="--i:51">que</span> <span style="--i:52">lo</span> <span style="--i:53">llames</span> <span style="--i:54">siempre</span> <span style="--i:55">estará</span> <span style="--i:56">para</span> <span style="--i:57">ti</span></p>
+    </div>
+  </section>
+
+  <!-- ================= JUEGO DEL ABRAZO ================= -->
+  <section class="abrazo" aria-labelledby="t-abrazo">
+    <h2 id="t-abrazo" class="revelar">Junta a nuestros dinos 💕</h2>
+    <p class="subtitulo revelar">Desliza la barra hasta que se encuentren. Y toca cualquier dinosaurio de la página: tiene algo que decirte.</p>
+    <div class="revelar">
+      <div class="pradera" id="pradera">
+        <svg id="gran-corazon" viewBox="0 0 32 29" aria-hidden="true"><use href="#corazon-s"/></svg>
+        <div class="pareja" id="dino-el"><svg viewBox="0 0 220 240" aria-label="Dinosaurio verde"><use href="#dino"/></svg></div>
+        <div class="pareja rosa" id="dino-ella"><svg viewBox="0 0 220 240" aria-label="Dinosaurita rosa"><use href="#dino"/></svg><span class="mono" aria-hidden="true">🎀</span></div>
+      </div>
+      <input type="range" id="acercar" min="0" max="100" value="0" aria-label="Acercar a los dinosaurios">
+      <p id="frase-abrazo" aria-live="polite">Están lejitos… ¡ayúdalos! 🥺</p>
+    </div>
+  </section>
+
   <!-- ================= 4. TIEMPO JUNTOS ================= -->
   <section class="tiempo" aria-labelledby="t-tiempo">
     <h2 id="t-tiempo" class="revelar">Nuestra Línea de Tiempo Prehistórica</h2>
@@ -392,6 +524,43 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
 
     <!-- ✏️ EDITAR FRASE CONMEMORATIVA AQUÍ -->
     <p class="frase revelar">«Han pasado más de 8 años desde que nos conocimos, y entre tantas vueltas que dio la vida, te sigo eligiendo a ti, porque mi lugar favorito siempre será donde estés tú Especial. ❤️»</p>
+  </section>
+
+  <!-- ================= VALLE JURÁSICO 3D ================= -->
+  <section aria-labelledby="t-valle">
+    <h2 id="t-valle" class="revelar">Nuestro valle jurásico 🌋</h2>
+    <p class="subtitulo revelar">Mueve el dedo o el ratón sobre el valle para verlo en 3D, y toca a sus habitantes.</p>
+    <div class="valle revelar" id="valle">
+      <div class="escena" id="escena">
+        <div class="capa cielo3d"></div>
+        <div class="capa montes"><svg class="paisaje" aria-hidden="true"><use href="#paisaje" width="100%" height="100%"/></svg></div>
+        <div class="capa c3"><div class="corazon3d" aria-hidden="true"><svg viewBox="0 0 32 29" style="--z:-5"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:-4"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:-3"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:-2"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:-1"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:0"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:1"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:2"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:3"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:4"><use href="#corazon-s"/></svg><svg viewBox="0 0 32 29" style="--z:5"><use href="#corazon-s"/></svg></div></div>
+        <div class="capa volador" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#ptero" width="120" height="60"/><use class="latir" href="#corazon-s" x="50" y="56" width="24" height="22" fill="#e8637a"/></svg></div>
+        <div class="habitante h-cuello mimoso" role="button" tabindex="0" aria-label="Dinosaurio de cuello largo"><svg viewBox="0 0 180 210" aria-hidden="true">
+  <path class="rabo" d="M60 160Q18 158 6 196Q40 184 74 190Z" fill="#9b8ac4"/>
+  <path d="M62 170h20v36H62zM114 170h20v36h-20z" fill="#8777b0"/>
+  <ellipse cx="96" cy="160" rx="50" ry="34" fill="#b3a2dc"/>
+  <g class="cabeza"><path d="M104 150C128 120 108 70 122 40L150 46C138 80 160 130 132 170Z" fill="#b3a2dc"/>
+  <ellipse cx="140" cy="36" rx="32" ry="25" fill="#b3a2dc"/><g class="ojo"><circle cx="146" cy="30" r="7" fill="#111407"/><circle cx="143.9" cy="27.55" r="2.52" fill="#fff"/><circle cx="148.45" cy="32.45" r="1.1900000000000002" fill="#fff"/></g>
+  <ellipse cx="140" cy="45" rx="8" ry="5" fill="#f58f8f" opacity=".7"/><path d="M150 48Q160 54 168 44" fill="none" stroke="#2d281a" stroke-width="3" stroke-linecap="round"/></g>
+  <circle cx="80" cy="150" r="7" fill="#d9ccf5"/><circle cx="102" cy="166" r="5" fill="#d9ccf5"/>
+</svg></div>
+        <div class="habitante h-huevo mimoso" role="button" tabindex="0" aria-label="Dinosaurio saliendo del huevo"><svg viewBox="0 0 140 160" aria-hidden="true">
+  <g class="asoma"><ellipse cx="70" cy="80" rx="42" ry="38" fill="#ffd36e"/><g class="ojo"><circle cx="55" cy="78" r="8" fill="#111407"/><circle cx="52.6" cy="75.2" r="2.88" fill="#fff"/><circle cx="57.8" cy="80.8" r="1.36" fill="#fff"/></g><g class="ojo"><circle cx="85" cy="78" r="8" fill="#111407"/><circle cx="82.6" cy="75.2" r="2.88" fill="#fff"/><circle cx="87.8" cy="80.8" r="1.36" fill="#fff"/></g><path d="M62 92Q70 100 78 92" fill="none" stroke="#2d281a" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M18 92l17 14 17-16 18 16 18-16 17 16 17-14C124 134 100 154 70 154S16 134 18 92Z" fill="#fdf6df" stroke="#917244" stroke-width="4" stroke-linejoin="round"/>
+  <path class="tapa" d="M34 46C42 22 56 10 70 10s28 12 36 36l-12-8-12 12-12-12-12 12-12-12Z" fill="#fdf6df" stroke="#917244" stroke-width="4" stroke-linejoin="round"/>
+</svg></div>
+        <div class="habitante h-trice mimoso" role="button" tabindex="0" aria-label="Triceratops"><svg viewBox="0 0 210 140" aria-hidden="true">
+  <path class="rabo" d="M60 70Q10 70 4 112Q40 100 72 108Z" fill="#6fb3a8"/>
+  <path d="M70 108h18v28H70zM136 108h18v28h-18z" fill="#5a9990"/>
+  <ellipse cx="102" cy="88" rx="62" ry="38" fill="#7fc5b9"/>
+  <g class="cabeza"><circle cx="142" cy="60" r="38" fill="#f3b6a0"/><ellipse cx="158" cy="78" rx="38" ry="32" fill="#8fd3c7"/>
+  <path d="M138 52L128 20L156 46ZM170 48L190 18L186 56ZM190 82L208 76L192 96Z" fill="#fff6dc"/>
+  <g class="ojo"><circle cx="162" cy="70" r="7" fill="#111407"/><circle cx="159.9" cy="67.55" r="2.52" fill="#fff"/><circle cx="164.45" cy="72.45" r="1.1900000000000002" fill="#fff"/></g><ellipse cx="156" cy="88" rx="9" ry="5" fill="#f58f8f" opacity=".7"/><path d="M168 96Q180 102 190 94" fill="none" stroke="#2d281a" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M84 110h18v28H84zM116 110h18v28h-18z" fill="#7fc5b9"/>
+</svg></div>
+      </div>
+    </div>
   </section>
 
   <!-- ================= 5. GALERÍA ================= -->
@@ -479,7 +648,7 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
       <!-- ✏️ EDITAR PROMESAS AQUÍ -->
       <ul class="promesas">
         <li class="promesa revelar"><span aria-hidden="true">🌋</span><h3>Cuando la vida sea dura</h3><p>La vida no siempre es fácil, pero quiero afrontarla contigo. Si erupciona un volcán, corremos juntos, de la mano. Como en la película Impacto Profundo cuando corren con el bebito.</p></li>
-        <li class="promesa revelar"><span aria-hidden="true">🌧️</span><h3>En los días grises</h3><p>Sabes que me tienes a mí para cuando los días se vuelvan horribles porque en los buenos y malos siempre hay gente. Siempre tendrás mi hombro para desahogarte.</p></li>
+        <li class="promesa revelar"><span aria-hidden="true">🌧️</span><h3>En los días grises</h3><p>Sabes que me tienes a mí para cuando los días se vuelvan horribles, porque estaré contigo en los buenos y en los malos momentos. Siempre tendrás mi hombro para desahogarte.</p></li>
         <li class="promesa revelar"><span aria-hidden="true">🗣️</span><h3>Cuando no estemos de acuerdo</h3><p>Quiero escucharte antes de responder, pedir perdón cuando falle y buscar contigo la salida. Sabes que he cambiado mi niña especial y te lo seguiré demostrando que las cosas ya no son como antes.</p></li>
         <li class="promesa revelar"><span aria-hidden="true">🌉</span><h3>Si nos separa la distancia</h3><p>Tenemos celular para hacernos videollamada y así poder seguir enamorándonos como la primera Navidad mi amor &lt;3.</p></li>
         <li class="promesa revelar"><span aria-hidden="true">🏡</span><h3>Nuestros proyectos</h3><p>Quiero construir contigo un nido: con risas, con planes, con paciencia y con muchísimo amor. Algo con lo que de viejitos no tengamos que trabajar y nos dediquemos a nosotros.</p></li>
@@ -863,6 +1032,114 @@ $('compartir').onclick = async () => {
   nota('Audio descargado. Abre el chat y adjúntalo con el clip 📎');
 };
 $('abrir-chat').onclick = () => abrirWhatsApp('');
+
+/* ---------- Dinosaurios interactivos (✏️ edita sus frases) ---------- */
+const mimos = [
+  'Te amo, Dar 💚', 'Eres mi persona favorita 🥰', 'Un abrazo jurásico para ti 🤗',
+  'Mi niña especial ✨', 'Grrr… significa "te quiero" 🦖', 'Te extraño un montón 🥺',
+  'Contigo, hasta el fin de las eras 🌋', '¿Videollamada hoy? 📱💕'
+];
+let turno = 0;
+
+function corazones(x, y, cuantos = 8) {
+  for (let i = 0; i < cuantos; i++) {
+    const h = document.createElement('span');
+    h.className = 'flota';
+    h.textContent = ['💚', '💖', '💕', '🐾'][i % 4];
+    h.style.left = `${x - 12}px`;
+    h.style.top = `${y - 12}px`;
+    h.style.setProperty('--dx', `${(Math.random() - .5) * 150}px`);
+    h.style.animationDelay = `${i * 60}ms`;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2100);
+  }
+}
+
+function mimar(dino) {
+  const r = dino.getBoundingClientRect(), x = r.left + r.width / 2;
+  dino.classList.remove('salta');
+  void dino.getBoundingClientRect();
+  dino.classList.add('salta');
+  setTimeout(() => dino.classList.remove('salta'), 700);
+  corazones(x, r.top + r.height / 3);
+  document.querySelector('.globo')?.remove();
+  const globo = document.createElement('p');
+  globo.className = 'globo';
+  globo.setAttribute('role', 'status');
+  globo.textContent = mimos[turno++ % mimos.length];
+  globo.style.left = `${Math.min(Math.max(x, 125), innerWidth - 125)}px`;
+  globo.style.top = `${Math.max(r.top - 4, 90)}px`;
+  document.body.appendChild(globo);
+  setTimeout(() => globo.remove(), 2200);
+}
+
+document.querySelectorAll('svg > use[href="#dino"]').forEach(uso => {
+  const dino = uso.parentElement;
+  dino.classList.add('vivo');
+  dino.removeAttribute('aria-hidden');
+  dino.setAttribute('role', 'button');
+  dino.setAttribute('tabindex', '0');
+  if (!dino.getAttribute('aria-label')) dino.setAttribute('aria-label', 'Dinosaurio cariñoso');
+  dino.addEventListener('click', () => mimar(dino));
+  dino.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mimar(dino); }
+  });
+});
+
+/* Juego del abrazo */
+let abrazados = false;
+$('acercar').addEventListener('input', e => {
+  const v = +e.target.value;
+  const ancho = $('pradera').clientWidth, dino = $('dino-el').offsetWidth;
+  const paso = Math.max(0, ancho / 2 - dino * .93) * v / 100;
+  $('dino-el').style.left = `${paso}px`;
+  $('dino-ella').style.right = `${paso}px`;
+  const juntos = v >= 96;
+  $('pradera').classList.toggle('juntos', juntos);
+  $('frase-abrazo').textContent = juntos ? '¡Juntos otra vez! Así quiero estar contigo, mi amor 💞'
+    : v > 55 ? 'Ya casi… se están mirando 😳' : v > 10 ? 'Paso a paso, huella a huella 🐾' : 'Están lejitos… ¡ayúdalos! 🥺';
+  if (juntos && !abrazados) {
+    const r = $('pradera').getBoundingClientRect();
+    corazones(r.left + r.width / 2, r.top + r.height / 2, 24);
+  }
+  abrazados = juntos;
+});
+
+/* ---------- Nuevos dinos: se pueden tocar ---------- */
+document.querySelectorAll('.mimoso').forEach(dino => {
+  const tocar = () => {
+    if (!dino.classList.contains('bebe')) return mimar(dino.firstElementChild);
+    const r = dino.getBoundingClientRect();
+    corazones(r.left + r.width / 2, r.top + r.height / 2, 16);
+    const caja = dino.parentElement;          // repite la frase palabra por palabra
+    caja.classList.remove('visible');
+    void caja.offsetWidth;
+    caja.classList.add('visible');
+  };
+  dino.addEventListener('click', tocar);
+  dino.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocar(); }
+  });
+});
+
+/* ---------- Efectos 3D al mover el dedo o el ratón ---------- */
+function inclinar(zona, objetivo, grados) {
+  zona.addEventListener('pointermove', e => {
+    if (calmado) return;
+    const r = zona.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    objetivo.classList.add('manual');
+    objetivo.style.transform = `perspective(900px) rotateY(${x * grados}deg) rotateX(${-y * grados}deg)`;
+  });
+  const soltar = () => { objetivo.classList.remove('manual'); objetivo.style.transform = ''; };
+  zona.addEventListener('pointerleave', soltar);
+  zona.addEventListener('pointercancel', soltar);
+}
+inclinar($('valle'), $('escena'), 26);
+document.querySelectorAll('.polaroid, .promesa, .carta').forEach(t => {
+  t.classList.add('inclinable');
+  inclinar(t, t, t.classList.contains('carta') ? 6 : 18);
+});
 
 /* ---------- Arranque ---------- */
 intervalo = setInterval(actualizarReloj, 250);
