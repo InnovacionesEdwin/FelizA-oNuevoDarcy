@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Amor Jurásico 🦕💚</title>
 <meta name="description" content="Una cápsula del tiempo custodiada por un dinosaurio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,7 +237,7 @@ header h1,header p{position:relative;padding:0 16px}
 .mono{position:absolute;left:38%;top:-4%;font-size:clamp(1.3rem,4vw,2rem)}
 #gran-corazon{position:absolute;left:50%;top:4%;width:64px;translate:-50% 0;fill:var(--terracota);scale:0;transition:scale .5s cubic-bezier(.3,1.8,.5,1)}
 .juntos #gran-corazon{scale:1;animation:latido 1.2s infinite}
-#acercar{width:min(360px,90%);margin-top:24px;accent-color:var(--terracota)}
+#acercar{width:min(360px,90%);height:44px;margin-top:10px;cursor:pointer;accent-color:var(--terracota)}
 #frase-abrazo{min-height:3.4em;font-family:var(--script);font-size:1.7rem;color:var(--terracota);margin-top:6px}
 
 /* ---------- Dino mensajero ---------- */
@@ -300,7 +300,7 @@ header h1,header p{position:relative;padding:0 16px}
 .flechas{display:flex;gap:30px}
 
 footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:600}
-#musica{position:fixed;right:14px;bottom:14px;z-index:55}
+#musica{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:55}
 #musica.sonando svg{fill:var(--terracota)}
 #musica.sonando span{animation:latido 1s infinite}
 #aviso{position:fixed;left:14px;right:96px;bottom:24px;z-index:55;background:var(--tinta);color:var(--crema);
@@ -321,6 +321,20 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
   .camino li,.camino li:nth-child(even){width:auto;margin-left:42px;text-align:left}
   .camino li svg,.camino li:nth-child(even) svg{left:-42px;right:auto}
   .cifras{grid-template-columns:repeat(2,1fr)}
+}
+/* ---------- Ajustes para celular ---------- */
+@media (max-width:480px){
+  section{padding:44px 14px}
+  .carta{padding-left:18px;padding-right:18px}
+  .carta p{font-size:1.02rem}
+  .tarjeta{padding:22px 14px}
+  .modos{gap:6px}
+  .modos .btn{flex:1;white-space:nowrap;padding:11px 6px;margin:0}
+  .burbuja{padding:20px 18px}
+  .valle{height:330px}
+  .h-huevo{bottom:7%}
+  #musica{width:54px;height:59px}
+  #musica span{bottom:9px;font-size:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -488,7 +502,7 @@ footer{text-align:center;padding:30px 16px 110px;color:var(--cacao);font-weight:
   <use class="latir" href="#corazon-s" x="96" y="182" width="56" height="50" fill="#e8637a"/>
   <path d="M170 190C160 214 148 218 138 210C140 196 154 190 166 180Z" fill="#94d065" stroke="#6fae4a" stroke-width="3"/>
 </svg>
-      <p class="burbuja"><span style="--i:0">Mami</span> <span style="--i:1">Dalcy,</span> <span style="--i:2">Aliesgate</span> <span style="--i:3">lecuelda</span> <span style="--i:4">que</span> <span style="--i:5">papi</span> <span style="--i:6">daría</span> <span style="--i:7">la</span> <span style="--i:8">vida</span> <span style="--i:9">por</span> <span style="--i:10">nosotros,</span> <span style="--i:11">siempre</span> <span style="--i:12">prefirió</span> <span style="--i:13">tu</span> <span style="--i:14">felicidad</span> <span style="--i:15">antes</span> <span style="--i:16">que</span> <span style="--i:17">nada,</span> <span style="--i:18">es</span> <span style="--i:19">un</span> <span style="--i:20">hombre</span> <span style="--i:21">en</span> <span style="--i:22">constante</span> <span style="--i:23">cambio</span> <span style="--i:24">porque</span> <span style="--i:25">no</span> <span style="--i:26">te</span> <span style="--i:27">quiere</span> <span style="--i:28">perder</span> <span style="--i:29">y</span> <span style="--i:30">quiere</span> <span style="--i:31">tener</span> <span style="--i:32">un</span> <span style="--i:33">futuro</span> <span style="--i:34">a</span> <span style="--i:35">tu</span> <span style="--i:36">lado,</span> <span style="--i:37">papi</span> <span style="--i:38">no</span> <span style="--i:39">dudaría</span> <span style="--i:40">en</span> <span style="--i:41">dar</span> <span style="--i:42">su</span> <span style="--i:43">vida</span> <span style="--i:44">por</span> <span style="--i:45">ti</span> <span style="--i:46">mami</span> <span style="--i:47">y</span> <span style="--i:48">sea</span> <span style="--i:49">la</span> <span style="--i:50">hora</span> <span style="--i:51">que</span> <span style="--i:52">lo</span> <span style="--i:53">llames</span> <span style="--i:54">siempre</span> <span style="--i:55">estará</span> <span style="--i:56">para</span> <span style="--i:57">ti</span></p>
+      <p class="burbuja"><span style="--i:0">Mami</span> <span style="--i:1">Dalcy,</span> <span style="--i:2">Aliesgate</span> <span style="--i:3">lecuelda</span> <span style="--i:4">que</span> <span style="--i:5">papi</span> <span style="--i:6">daría</span> <span style="--i:7">la</span> <span style="--i:8">vida</span> <span style="--i:9">por</span> <span style="--i:10">nosotros,</span> <span style="--i:11">siempre</span> <span style="--i:12">prefirió</span> <span style="--i:13">tu</span> <span style="--i:14">felicidad</span> <span style="--i:15">antes</span> <span style="--i:16">que</span> <span style="--i:17">nada,</span> <span style="--i:18">es</span> <span style="--i:19">un</span> <span style="--i:20">hombre</span> <span style="--i:21">en</span> <span style="--i:22">constante</span> <span style="--i:23">cambio</span> <span style="--i:24">porque</span> <span style="--i:25">no</span> <span style="--i:26">te</span> <span style="--i:27">quiere</span> <span style="--i:28">perder</span> <span style="--i:29">y</span> <span style="--i:30">quiere</span> <span style="--i:31">tener</span> <span style="--i:32">un</span> <span style="--i:33">futuro</span> <span style="--i:34">a</span> <span style="--i:35">tu</span> <span style="--i:36">lado,</span> <span style="--i:37">papi</span> <span style="--i:38">no</span> <span style="--i:39">dudaría</span> <span style="--i:40">en</span> <span style="--i:41">dar</span> <span style="--i:42">su</span> <span style="--i:43">vida</span> <span style="--i:44">por</span> <span style="--i:45">ti</span> <span style="--i:46">mami</span> <span style="--i:47">y</span> <span style="--i:48">sea</span> <span style="--i:49">la</span> <span style="--i:50">hora</span> <span style="--i:51">que</span> <span style="--i:52">lo</span> <span style="--i:53">llames</span> <span style="--i:54">siempre</span> <span style="--i:55">estará</span> <span style="--i:56">para</span> <span style="--i:57">ti.</span> <span style="--i:58">Recuerda</span> <span style="--i:59">que</span> <span style="--i:60">papi</span> <span style="--i:61">admitió</span> <span style="--i:62">sus</span> <span style="--i:63">errores</span> <span style="--i:64">y</span> <span style="--i:65">mejoro</span> <span style="--i:66">por</span> <span style="--i:67">tu</span> <span style="--i:68">felicidad</span> <span style="--i:69">mami,</span> <span style="--i:70">no</span> <span style="--i:71">quería</span> <span style="--i:72">seguir</span> <span style="--i:73">siendo</span> <span style="--i:74">un</span> <span style="--i:75">Elwin</span> <span style="--i:76">ogrito.</span></p>
     </div>
   </section>
 
@@ -854,6 +868,14 @@ $('cerrar').onclick = cerrar;
 $('ant').onclick = () => mostrar(actual - 1);
 $('sig').onclick = () => mostrar(actual + 1);
 $('visor').addEventListener('click', e => { if (e.target === $('visor')) cerrar(); });
+let toqueX = null;
+$('visor').addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { passive: true });
+$('visor').addEventListener('touchend', e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX;
+  if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+  toqueX = null;
+}, { passive: true });
 addEventListener('keydown', e => {
   if ($('visor').hidden) return;
   if (e.key === 'Escape') cerrar();
@@ -949,6 +971,7 @@ const abrirWhatsApp = texto =>
 const nota = t => $('nota-mensaje').textContent = t;
 
 function elegirModo(esAudio) {
+  if (!esAudio && grabadora?.state === 'recording') grabadora.stop();
   $('panel-texto').hidden = esAudio;
   $('panel-audio').hidden = !esAudio;
   $('modo-texto').setAttribute('aria-pressed', !esAudio);
@@ -1088,8 +1111,8 @@ document.querySelectorAll('svg > use[href="#dino"]').forEach(uso => {
 
 /* Juego del abrazo */
 let abrazados = false;
-$('acercar').addEventListener('input', e => {
-  const v = +e.target.value;
+function abrazar() {
+  const v = +$('acercar').value;
   const ancho = $('pradera').clientWidth, dino = $('dino-el').offsetWidth;
   const paso = Math.max(0, ancho / 2 - dino * .93) * v / 100;
   $('dino-el').style.left = `${paso}px`;
@@ -1103,7 +1126,9 @@ $('acercar').addEventListener('input', e => {
     corazones(r.left + r.width / 2, r.top + r.height / 2, 24);
   }
   abrazados = juntos;
-});
+}
+$('acercar').addEventListener('input', abrazar);
+addEventListener('resize', () => { if (+$('acercar').value) abrazar(); });
 
 /* ---------- Nuevos dinos: se pueden tocar ---------- */
 document.querySelectorAll('.mimoso').forEach(dino => {
